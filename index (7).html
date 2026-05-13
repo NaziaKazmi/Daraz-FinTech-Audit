@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daraz FinTech Audit — MGT 589</title>
+  <meta name="description" content="FinTech Payment Strategy Audit for Daraz Pakistan — COMSATS University, Spring 2026">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Three.js -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+  <!-- Lucide icons -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.292.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     NAVIGATION
+══════════════════════════════════════════ -->
+<nav class="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Daraz FinTech Audit Home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="var(--color-primary)"/>
+          <path d="M8 8h10a6 6 0 0 1 0 12H8V8z" fill="white" opacity="0.95"/>
+          <path d="M10 13h7a1 1 0 0 1 0 2h-7v-2z" fill="var(--color-primary)"/>
+          <circle cx="24" cy="22" r="3" fill="white" opacity="0.6"/>
+        </svg>
+        <div>
+          <div class="nav-logo-text">Daraz Audit</div>
+          <div class="nav-logo-sub">MGT 589 · Spring 2026</div>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#phase1">Payment Flow</a></li>
+        <li><a href="#phase2">Tech Stack</a></li>
+        <li><a href="#phase3">Compliance</a></li>
+        <li><a href="#strategy">Strategy</a></li>
+        <li><a href="#risks">Risks</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn-theme" data-theme-toggle aria-label="Toggle theme"></button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <!-- Three.js canvas -->
+  <canvas id="hero-canvas" style="position:absolute;top:0;right:0;width:50%;height:100%;pointer-events:none;opacity:0.5;" aria-hidden="true"></canvas>
+
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-tag">FinTech Payment Strategy Audit</div>
+        <h1 class="hero-title">
+          Daraz<br>
+          <span>Pakistan</span><br>
+          Payments
+        </h1>
+        <p class="hero-desc">
+          A comprehensive audit of Pakistan's largest e-commerce platform — mapping payment flows, scoring technology stacks, and building a 12-month digital transformation roadmap.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            <span><strong>COMSATS University</strong> Islamabad</span>
+          </div>
+          <div class="hero-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span><strong>MGT 589</strong> — Payment Technology</span>
+          </div>
+          <div class="hero-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Week 16 · Final Report</span>
+          </div>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#overview" class="btn-primary">
+            View Report
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <a href="#strategy" class="btn-secondary">
+            12-Month Roadmap
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-stats-card">
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-box-label">Online Revenue</div>
+              <div class="stat-box-value accent" data-counter data-target="926" data-prefix="$" data-suffix="M">$926M</div>
+              <div class="stat-box-delta">2025 GMV</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Digital Payments</div>
+              <div class="stat-box-value" data-counter data-target="48" data-suffix="%">48%</div>
+              <div class="stat-box-delta neg">52% still COD</div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-box-label">Active Sellers</div>
+              <div class="stat-box-value" data-counter data-target="34500" data-suffix="+">34,500+</div>
+              <div class="stat-box-delta">5 markets</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">MAU (Nov 2024)</div>
+              <div class="stat-box-value" data-counter data-target="9.4" data-suffix="M" data-decimals="1">9.4M</div>
+              <div class="stat-box-delta">Monthly active</div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-box-label">Logistics Hubs</div>
+              <div class="stat-box-value" data-counter data-target="88">88</div>
+              <div class="stat-box-delta">DEX network</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box-label">Seller Payout Lag</div>
+              <div class="stat-box-value accent">T+14</div>
+              <div class="stat-box-delta neg">Industry: T+3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     OVERVIEW — KEY FINDINGS
+══════════════════════════════════════════ -->
+<section id="overview" style="background:var(--color-surface);">
+  <div class="container--narrow">
+    <div class="section-label">Executive Summary</div>
+    <h2 class="section-title">Three <span>findings.</span><br>Three recommendations.</h2>
+    <p class="section-desc">
+      Daraz enters 2025 as Pakistan's undisputed e-commerce leader. Its payment infrastructure is not keeping pace. A 52% cash-on-delivery rate, an incomplete RAAST rollout, and two unresolved regulatory gaps define the audit's core findings.
+    </p>
+
+    <div class="kpi-grid">
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">COD Dependency</div>
+        <div class="kpi-value" data-counter data-target="52" data-suffix="%">52%</div>
+        <div class="kpi-delta down">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          Highest globally for e-commerce
+        </div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Market (2025 GMV)</div>
+        <div class="kpi-value">$5.8B</div>
+        <div class="kpi-delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          10–15% CAGR
+        </div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">RAAST MDR</div>
+        <div class="kpi-value">0%</div>
+        <div class="kpi-delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          SBP subsidy through FY2026
+        </div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Daraz Wallet Share</div>
+        <div class="kpi-value" data-counter data-target="15" data-suffix="%">15%</div>
+        <div class="kpi-delta neutral">EMI licence gap</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">COD Cost Premium</div>
+        <div class="kpi-value" data-counter data-target="20" data-suffix="%">20%</div>
+        <div class="kpi-delta down">vs digital transactions</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Potential MDR Savings</div>
+        <div class="kpi-value">$4.2M</div>
+        <div class="kpi-delta up">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+          Via full RAAST rollout
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase overview -->
+    <div class="section-label" style="margin-top:var(--space-16);">Project Structure</div>
+    <h2 class="section-title">Four <span>phases.</span></h2>
+    <p class="section-desc">A semester-long fintech consultancy structured progressively — each phase building toward the final integrated payment transformation strategy.</p>
+
+    <div class="phase-grid">
+      <div class="phase-card fade-in">
+        <div class="phase-num">01</div>
+        <div class="phase-week">Week 10</div>
+        <div class="phase-title">Business & Payment Profile</div>
+        <div class="phase-desc">Business profiling, payment methods inventory, and end-to-end JazzCash wallet flow mapping from initiation to seller disbursement.</div>
+        <div class="phase-weight">Weight: <strong>10%</strong> · 1,000 words</div>
+      </div>
+      <div class="phase-card fade-in">
+        <div class="phase-num">02</div>
+        <div class="phase-week">Week 12</div>
+        <div class="phase-title">Technology Stack Analysis</div>
+        <div class="phase-desc">7-technology front-end audit, weighted scoring matrix (Cost 10%, Speed 15%, Security 25%, Scalability 20%, UX 30%), and two technology recommendations.</div>
+        <div class="phase-weight">Weight: <strong>15%</strong> · 1,500 words + Excel</div>
+      </div>
+      <div class="phase-card fade-in">
+        <div class="phase-num">03</div>
+        <div class="phase-week">Week 14</div>
+        <div class="phase-title">Regulatory Compliance Map</div>
+        <div class="phase-desc">AML/KYC, EMI licensing, PDPA/PCI-DSS, cross-border FX, and blockchain/CBDC back-end assessment for Pakistan's regulatory environment.</div>
+        <div class="phase-weight">Weight: <strong>15%</strong> · Excel + 500 words</div>
+      </div>
+      <div class="phase-card fade-in">
+        <div class="phase-num">04</div>
+        <div class="phase-week">Week 16</div>
+        <div class="phase-title">Full FinTech Payment Strategy</div>
+        <div class="phase-desc">Integrated 3,000-word strategy report with 12-month Gantt roadmap and 15-minute investor pitch synthesising all three previous phases.</div>
+        <div class="phase-weight">Weight: <strong>20%</strong> · 3,000 words + Pitch</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 1 — PAYMENT FLOW
+══════════════════════════════════════════ -->
+<section id="phase1">
+  <div class="container--narrow">
+    <div class="section-label">Phase 1</div>
+    <h2 class="section-title">Payment <span>Flow</span> Analysis</h2>
+    <p class="section-desc">
+      Daraz's most critical digital transaction — mobile checkout via JazzCash — involves 8 distinct parties across 7 sequential stages, with full cycle from customer tap to seller credit taking T+7 to T+14.
+    </p>
+
+    <!-- Charts row -->
+    <div class="chart-grid">
+      <div class="chart-card fade-in">
+        <div class="chart-card-title">Payment Method Share</div>
+        <div class="chart-card-sub">% of Daraz transactions by method, 2024</div>
+        <div class="chart-wrap">
+          <canvas id="chartPaymentShare" aria-label="Payment method distribution chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card fade-in">
+        <div class="chart-card-title">COD vs Digital Trend</div>
+        <div class="chart-card-sub">Projected shift 2021–2026F</div>
+        <div class="chart-wrap">
+          <canvas id="chartCodTrend" aria-label="COD vs digital payment trend chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Payment flow diagram -->
+    <div class="chart-card full fade-in" style="margin-bottom:var(--space-8);">
+      <div class="chart-card-title">End-to-End JazzCash Checkout Flow</div>
+      <div class="chart-card-sub">Customer initiation → Authorization → Clearing → Settlement → Seller disbursement</div>
+      <div class="flow-container" style="border:none;box-shadow:none;padding:var(--space-6) var(--space-2);">
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="flow-label">Initiation</div>
+            <div class="flow-time">0–2 sec</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <div class="flow-label">Gateway Routes</div>
+            <div class="flow-time">2–5 sec</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="flow-label">Auth Request</div>
+            <div class="flow-time">5–15 sec</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.99 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.9 1.11h3a2 2 0 0 1 2 1.72"/></svg>
+            </div>
+            <div class="flow-label">MPIN Confirm</div>
+            <div class="flow-time">15–20 sec</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <div class="flow-label">Clearing</div>
+            <div class="flow-time">T+0 to T+1</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/></svg>
+            </div>
+            <div class="flow-label">Daraz Settlement</div>
+            <div class="flow-time">T+1</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-icon secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            </div>
+            <div class="flow-label">Seller Payout</div>
+            <div class="flow-time">T+7 to T+14</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:var(--space-6);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4);">
+        <div style="background:var(--color-surface-offset);border-radius:var(--radius-md);padding:var(--space-5);border-left:3px solid var(--color-error);">
+          <div style="font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-error);margin-bottom:var(--space-2);">Pain Point 1</div>
+          <div style="font-weight:600;margin-bottom:var(--space-2);">COD operational cost</div>
+          <div style="font-size:var(--text-sm);color:var(--color-text-muted);">COD costs 15–20% more per transaction than digital. On $926M revenue, COD = ~$481M. A 5% digital shift unlocks $3–5M annual savings.</div>
+        </div>
+        <div style="background:var(--color-surface-offset);border-radius:var(--radius-md);padding:var(--space-5);border-left:3px solid var(--color-error);">
+          <div style="font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--color-error);margin-bottom:var(--space-2);">Pain Point 2</div>
+          <div style="font-weight:600;margin-bottom:var(--space-2);">Seller disbursement lag</div>
+          <div style="font-size:var(--text-sm);color:var(--color-text-muted);">T+7 to T+14 payout cycle vs Shopee's T+3–5. Strains SME working capital during 11.11 and 12.12 peaks. Manual reconciliation across 88 logistics centres is the root cause.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 2 — TECH STACK
+══════════════════════════════════════════ -->
+<section id="phase2" style="background:var(--color-surface);">
+  <div class="container--narrow">
+    <div class="section-label">Phase 2</div>
+    <h2 class="section-title">Technology <span>Stack</span> Scoring</h2>
+    <p class="section-desc">
+      Seven front-end payment technologies scored against five weighted criteria. RAAST and JazzCash tie at 4.40/5. COD scores 1.95/5. Two priority technology gaps identified.
+    </p>
+
+    <div class="chart-grid fade-in">
+      <div class="chart-card">
+        <div class="chart-card-title">Weighted Score Ranking</div>
+        <div class="chart-card-sub">Score /5 · UX 30%, Security 25%, Scalability 20%, Speed 15%, Cost 10%</div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="chartTechScoring" aria-label="Technology scoring matrix bar chart"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Criteria Comparison</div>
+        <div class="chart-card-sub">RAAST vs JazzCash vs COD — individual criteria</div>
+        <div class="chart-wrap" style="height:300px;">
+          <canvas id="chartRadar" aria-label="Radar chart comparing RAAST, JazzCash, and COD"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scoring table -->
+    <div class="table-wrap fade-in">
+      <table class="score-table" aria-label="Payment technology scoring matrix">
+        <thead>
+          <tr>
+            <th>Technology</th>
+            <th>Cost (10%)</th>
+            <th>Speed (15%)</th>
+            <th>Security (25%)</th>
+            <th>Scale (20%)</th>
+            <th>UX (30%)</th>
+            <th>Score /5</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-green">
+            <td style="font-weight:700;">JazzCash Wallet</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%" style="width:0;"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><span class="score-cell" style="color:var(--color-success);">4.40</span></td>
+            <td><span class="score-tag tag-green">Top</span></td>
+          </tr>
+          <tr class="highlight-green">
+            <td style="font-weight:700;">RAAST</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%"></div><span class="score-cell">3</span></div></td>
+            <td><span class="score-cell" style="color:var(--color-success);">4.40</span></td>
+            <td><span class="score-tag tag-green">Top</span></td>
+          </tr>
+          <tr>
+            <td>Daraz Wallet</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="100%"></div><span class="score-cell">5</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><span class="score-cell">4.15</span></td>
+            <td><span class="score-tag tag-orange">Active</span></td>
+          </tr>
+          <tr>
+            <td>Easypaisa</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><span class="score-cell">3.90</span></td>
+            <td><span class="score-tag tag-orange">Active</span></td>
+          </tr>
+          <tr>
+            <td>Cards (Visa/MC)</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="40%"></div><span class="score-cell">2</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%"></div><span class="score-cell">4</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%"></div><span class="score-cell">3</span></div></td>
+            <td><span class="score-cell">3.15</span></td>
+            <td><span class="score-tag tag-neutral">Limited</span></td>
+          </tr>
+          <tr class="highlight-red">
+            <td>BNPL (Current)</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="40%" style="background:var(--color-error);"></div><span class="score-cell">2</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%" style="background:var(--color-error);"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%" style="background:var(--color-error);"></div><span class="score-cell">3</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="40%" style="background:var(--color-error);"></div><span class="score-cell">2</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="80%" style="background:var(--color-error);"></div><span class="score-cell">4</span></div></td>
+            <td><span class="score-cell" style="color:var(--color-error);">3.00</span></td>
+            <td><span class="score-tag tag-red">Bottom</span></td>
+          </tr>
+          <tr class="highlight-red">
+            <td>Cash on Delivery</td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="20%" style="background:var(--color-error);"></div><span class="score-cell">1</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="40%" style="background:var(--color-error);"></div><span class="score-cell">2</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="20%" style="background:var(--color-error);"></div><span class="score-cell">1</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="40%" style="background:var(--color-error);"></div><span class="score-cell">2</span></div></td>
+            <td><div class="score-bar-wrap"><div class="score-bar" data-width="60%" style="background:var(--color-error);"></div><span class="score-cell">3</span></div></td>
+            <td><span class="score-cell" style="color:var(--color-error);">1.95</span></td>
+            <td><span class="score-tag tag-red">Bottom</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Recommendations -->
+    <div style="margin-top:var(--space-12);">
+      <div class="section-label">Recommendations</div>
+      <h3 class="section-title" style="font-size:var(--text-xl);">Two <span>priority</span> technology upgrades</h3>
+      <div class="rec-grid">
+        <div class="rec-card fade-in">
+          <div class="rec-num">Recommendation 01</div>
+          <div class="rec-title">Full RAAST Integration with Cashback Incentive</div>
+          <div class="rec-body">
+            Elevate RAAST as a prominently displayed checkout option with a 2% cashback on RAAST-paid orders for 6 months — a model explicitly encouraged by SBP's P2M circular. RAAST currently operates at zero MDR under a government subsidy through FY2026. Daraz's payment partners page still lists no RAAST option.
+          </div>
+          <div class="rec-roi">
+            <div class="rec-roi-label">Expected ROI (annual)</div>
+            <div class="rec-roi-value">$2.8M – $4.2M MDR savings</div>
+          </div>
+        </div>
+        <div class="rec-card fade-in">
+          <div class="rec-num">Recommendation 02</div>
+          <div class="rec-title">Wallet-Native BNPL via QisstPay or ZoodPay</div>
+          <div class="rec-body">
+            Partner with a SECP-licensed BNPL provider to embed installment purchasing directly within JazzCash and Easypaisa wallet flows. Fewer than 0.23% of Pakistani adults hold a credit card — making current BNPL inaccessible to the mass market. Both QisstPay and ZoodPay are on SECP's approved whitelist, requiring no additional approval for Daraz.
+          </div>
+          <div class="rec-roi">
+            <div class="rec-roi-label">Expected AOV Uplift</div>
+            <div class="rec-roi-value">Up to 45% (Shopee SPayLater benchmark)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     PHASE 3 — COMPLIANCE
+══════════════════════════════════════════ -->
+<section id="phase3">
+  <div class="container--narrow">
+    <div class="section-label">Phase 3</div>
+    <h2 class="section-title">Regulatory <span>Compliance</span> Map</h2>
+    <p class="section-desc">
+      Six regulatory dimensions assessed. Two high-risk gaps require immediate action — Daraz Wallet's EMI classification and PCI-DSS/PDPA data protection compliance — within 18 months.
+    </p>
+
+    <div class="table-wrap fade-in">
+      <table class="compliance-table" aria-label="Regulatory compliance map">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Regulation</th>
+            <th>Obligation</th>
+            <th>Status</th>
+            <th>Risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">AML/KYC</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">AML Act 2010; FATF Recommendations</td>
+            <td>CDD on sellers; transaction monitoring; STR filing with FMU</td>
+            <td><span class="status-badge status-partial">Partial</span></td>
+            <td><span class="risk-badge risk-medium">Medium</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">PSP Licensing</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">SBP PSP/PSO Rules 2014</td>
+            <td>Payment aggregator function requires SBP-licensed PSP/PSO</td>
+            <td><span class="status-badge status-compliant">Compliant*</span></td>
+            <td><span class="risk-badge risk-low">Low</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">Data Protection</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">Draft PDPA 2023; PCI-DSS v4.0</td>
+            <td>Lawful basis for processing; data localisation; PCI-DSS Level 1 for card processing</td>
+            <td><span class="status-badge status-gap">Gap</span></td>
+            <td><span class="risk-badge risk-high">High</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">EMI Licence</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">SBP EMI Regulations 2019</td>
+            <td>Daraz Wallet stores customer funds — requires EMI licence or licensed EMI partnership</td>
+            <td><span class="status-badge status-gap">Gap</span></td>
+            <td><span class="risk-badge risk-high">High</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">Crypto/VASP</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">Virtual Assets Act 2026; PVARA</td>
+            <td>N/A — Daraz does not accept virtual assets currently</td>
+            <td><span class="status-badge status-na">N/A</span></td>
+            <td><span class="risk-badge risk-na">N/A</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">Cross-Border FX</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">SBP FX Manual; FE Circular 2022</td>
+            <td>Alibaba intercompany transfers; repatriation of e-commerce earnings require SBP FX approval</td>
+            <td><span class="status-badge status-partial">Partial</span></td>
+            <td><span class="risk-badge risk-medium">Medium</span></td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;white-space:nowrap;">Consumer Protection</td>
+            <td style="color:var(--color-text-muted);font-size:var(--text-xs);">SBP Consumer Protection Framework 2022</td>
+            <td>Refund dispute resolution within 7 working days; unauthorised transaction liability</td>
+            <td><span class="status-badge status-partial">Partial</span></td>
+            <td><span class="risk-badge risk-medium">Medium</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Blockchain assessment -->
+    <div style="margin-top:var(--space-10);">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-6);">
+        <div class="chart-card fade-in">
+          <div class="chart-card-title">Blockchain / CBDC Assessment</div>
+          <div class="chart-card-sub">Recommendation: defer public blockchain; pilot private DLT for seller disbursements</div>
+          <div style="margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3);">
+            <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--color-error);flex-shrink:0;"></div>
+              <div>
+                <div style="font-weight:600;font-size:var(--text-sm);">RippleNet / XRP</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Defer 0–12 months — PVARA/Virtual Assets Act 2026 requires 12–24 month approval cycle</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--color-success);flex-shrink:0;"></div>
+              <div>
+                <div style="font-weight:600;font-size:var(--text-sm);">Private Permissioned DLT</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Pilot for domestic seller disbursements with HBL or Bank Alfalah. Target T+2 disbursement via DEX delivery scan triggers.</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--space-3);padding:var(--space-3);background:var(--color-surface-offset);border-radius:var(--radius-md);">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--color-warning);flex-shrink:0;"></div>
+              <div>
+                <div style="font-weight:600;font-size:var(--text-sm);">SBP CBDC</div>
+                <div style="font-size:var(--text-xs);color:var(--color-text-muted);">Monitor only — SBP consultation phase, no retail rollout date confirmed. Phase 2 initiative.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card fade-in">
+          <div class="chart-card-title">Gap Remediation Costs</div>
+          <div class="chart-card-sub">High-risk compliance gaps and estimated remediation</div>
+          <div style="margin-top:var(--space-4);display:flex;flex-direction:column;gap:var(--space-4);">
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2);">
+                <span style="font-size:var(--text-sm);font-weight:600;">PCI-DSS + PDPA Remediation</span>
+                <span style="font-size:var(--text-sm);font-weight:700;color:var(--color-primary);font-family:var(--font-display);">PKR 15–20M</span>
+              </div>
+              <div style="height:8px;background:var(--color-surface-offset);border-radius:var(--radius-full);">
+                <div style="width:72%;height:100%;background:var(--color-error);border-radius:var(--radius-full);"></div>
+              </div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);">6–9 months · Legal + IT</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2);">
+                <span style="font-size:var(--text-sm);font-weight:600;">EMI Licence Application</span>
+                <span style="font-size:var(--text-sm);font-weight:700;color:var(--color-primary);font-family:var(--font-display);">PKR 5–8M</span>
+              </div>
+              <div style="height:8px;background:var(--color-surface-offset);border-radius:var(--radius-full);">
+                <div style="width:30%;height:100%;background:var(--color-warning);border-radius:var(--radius-full);"></div>
+              </div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);">12–18 months · Legal + Finance</div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2);">
+                <span style="font-size:var(--text-sm);font-weight:600;">AML/KYC Seller Upgrade</span>
+                <span style="font-size:var(--text-sm);font-weight:700;color:var(--color-primary);font-family:var(--font-display);">PKR 2–5M</span>
+              </div>
+              <div style="height:8px;background:var(--color-surface-offset);border-radius:var(--radius-full);">
+                <div style="width:20%;height:100%;background:var(--color-chart-2);border-radius:var(--radius-full);"></div>
+              </div>
+              <div style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-1);">3–6 months · Compliance + Ops</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STRATEGY — 12-MONTH ROADMAP
+══════════════════════════════════════════ -->
+<section id="strategy" style="background:var(--color-surface);">
+  <div class="container--narrow">
+    <div class="section-label">Final Phase</div>
+    <h2 class="section-title">12-Month <span>Payment</span> Roadmap</h2>
+    <p class="section-desc">
+      Three tracks run in parallel: regulatory compliance (non-negotiable), revenue-enhancing technology (RAAST + BNPL), and strategic infrastructure (private DLT pilot). Target: digital payment rate from 48% to 62%.
+    </p>
+
+    <!-- KPI targets -->
+    <div class="kpi-grid" style="margin-bottom:var(--space-10);">
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Digital Rate Target</div>
+        <div class="kpi-value">62%</div>
+        <div class="kpi-delta up">From 48% baseline</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">COD Refusal Rate</div>
+        <div class="kpi-value">&lt;12%</div>
+        <div class="kpi-delta up">From ~18% current</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">Seller Payout Target</div>
+        <div class="kpi-value">T+2</div>
+        <div class="kpi-delta up">From T+10 average</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">RAAST Share Goal</div>
+        <div class="kpi-value">15%</div>
+        <div class="kpi-delta up">Of digital transactions</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">BNPL AOV Uplift</div>
+        <div class="kpi-value">+8%</div>
+        <div class="kpi-delta up">vs non-BNPL baseline</div>
+      </div>
+      <div class="kpi-card fade-in">
+        <div class="kpi-label">High-Risk Gap Closure</div>
+        <div class="kpi-value">100%</div>
+        <div class="kpi-delta up">By Month 12</div>
+      </div>
+    </div>
+
+    <!-- Gantt -->
+    <div class="roadmap-table-wrap fade-in">
+      <table class="roadmap-table" aria-label="12-month implementation Gantt chart">
+        <thead>
+          <tr>
+            <th>Initiative</th>
+            <th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th>
+            <th>M7</th><th>M8</th><th>M9</th><th>M10</th><th>M11</th><th>M12</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PCI-DSS / PDPA Remediation</td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+          <tr>
+            <td>EMI Licence Application</td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+          </tr>
+          <tr>
+            <td>RAAST Full Integration</td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+          <tr>
+            <td>RAAST Cashback Launch</td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+          <tr>
+            <td>BNPL Partner Selection</td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+          <tr>
+            <td>BNPL Checkout Launch</td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+            <td><div class="gantt-dot blue"></div></td>
+          </tr>
+          <tr>
+            <td>DLT Disbursement Pilot</td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot green"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+          <tr>
+            <td>AML/KYC Seller Upgrade</td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot orange"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+            <td><div class="gantt-dot empty"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:var(--space-4);margin-top:var(--space-4);flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-muted);">
+        <div style="width:16px;height:16px;background:var(--color-primary);border-radius:4px;"></div>Regulatory Compliance
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-muted);">
+        <div style="width:16px;height:16px;background:var(--color-chart-3);border-radius:4px;"></div>Revenue-Enhancing
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-muted);">
+        <div style="width:16px;height:16px;background:var(--color-chart-2);border-radius:4px;"></div>Strategic Infrastructure
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     RISKS
+══════════════════════════════════════════ -->
+<section id="risks">
+  <div class="container--narrow">
+    <div class="section-label">Risk Assessment</div>
+    <h2 class="section-title">Four <span>risks</span> and mitigations</h2>
+    <p class="section-desc">
+      Top risks to the integrated payment strategy, with specific mitigations designed to preserve momentum on the 12-month roadmap.
+    </p>
+
+    <div class="risk-grid">
+      <div class="risk-card fade-in">
+        <div class="risk-card-header">
+          <div class="risk-card-title">EMI Regulatory Risk</div>
+          <span class="risk-badge risk-high">High</span>
+        </div>
+        <div class="risk-card-body">
+          If SBP determines Daraz Wallet requires an EMI licence and Daraz has not applied, SBP could require operational changes or licensing enforcement that disrupts wallet operations.
+        </div>
+        <div class="risk-card-mitigation">
+          <strong>Mitigation:</strong> Initiate legal classification review and formal SBP engagement in Month 1. This buys operational continuity while the formal application is processed.
+        </div>
+      </div>
+      <div class="risk-card fade-in">
+        <div class="risk-card-header">
+          <div class="risk-card-title">RAAST Adoption Resistance</div>
+          <span class="risk-badge risk-medium">Medium</span>
+        </div>
+        <div class="risk-card-body">
+          Pakistani consumers are unfamiliar with RAAST as a checkout payment method. A 2% cashback alone may not shift entrenched COD behaviour.
+        </div>
+        <div class="risk-card-mitigation">
+          <strong>Mitigation:</strong> Run concurrent UX research. Test a "RAAST first" checkout default (opt-out, not opt-in) in a controlled A/B test with a limited seller cohort.
+        </div>
+      </div>
+      <div class="risk-card fade-in">
+        <div class="risk-card-header">
+          <div class="risk-card-title">BNPL Credit Exposure</div>
+          <span class="risk-badge risk-medium">Medium</span>
+        </div>
+        <div class="risk-card-body">
+          If the BNPL partner (QisstPay or ZoodPay) suffers elevated default rates and reduces credit limits, Daraz's average order values could fall back below pre-BNPL levels.
+        </div>
+        <div class="risk-card-mitigation">
+          <strong>Mitigation:</strong> Negotiate a full-recourse structure where all credit risk stays with the BNPL partner. Daraz receives upfront payment on all BNPL orders regardless of customer repayment.
+        </div>
+      </div>
+      <div class="risk-card fade-in">
+        <div class="risk-card-header">
+          <div class="risk-card-title">PVARA Regulatory Uncertainty</div>
+          <span class="risk-badge risk-medium">Medium</span>
+        </div>
+        <div class="risk-card-body">
+          Pakistan's Virtual Assets Act 2026 and PVARA licensing framework introduce regulatory uncertainty for any future blockchain or tokenised payment solution, including RippleNet.
+        </div>
+        <div class="risk-card-mitigation">
+          <strong>Mitigation:</strong> Restrict blockchain efforts to private permissioned DLT (not PVARA-regulated) in the 0–12 month window. Monitor PVARA guidance with a dedicated regulatory affairs resource.
+        </div>
+      </div>
+    </div>
+
+    <!-- Team -->
+    <div style="margin-top:var(--space-16);">
+      <div class="section-label">Authors</div>
+      <h3 class="section-title" style="font-size:var(--text-xl);">Group <span>Members</span></h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-4);margin-top:var(--space-6);">
+        <div class="kpi-card" style="text-align:center;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--color-primary);margin:0 auto var(--space-3);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;font-size:var(--text-base);">AR</div>
+          <div style="font-weight:700;font-size:var(--text-sm);">Abdur Rehman</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">SP23-BBD-005</div>
+        </div>
+        <div class="kpi-card" style="text-align:center;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--color-chart-2);margin:0 auto var(--space-3);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;font-size:var(--text-base);">AM</div>
+          <div style="font-weight:700;font-size:var(--text-sm);">Alisha Malik</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">SP23-BBD-009</div>
+        </div>
+        <div class="kpi-card" style="text-align:center;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--color-chart-3);margin:0 auto var(--space-3);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;font-size:var(--text-base);">AI</div>
+          <div style="font-weight:700;font-size:var(--text-sm);">Ayesha Imran</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">SP23-BBD-011</div>
+        </div>
+        <div class="kpi-card" style="text-align:center;">
+          <div style="width:48px;height:48px;border-radius:50%;background:var(--color-chart-5);margin:0 auto var(--space-3);display:flex;align-items:center;justify-content:center;color:white;font-family:var(--font-display);font-weight:700;font-size:var(--text-base);">SK</div>
+          <div style="font-weight:700;font-size:var(--text-sm);">Syeda Nazia Kazmi</div>
+          <div style="font-size:var(--text-xs);color:var(--color-text-muted);">SP23-BBD-067</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-text" style="font-weight:700;margin-bottom:var(--space-1);">Daraz FinTech Payment Strategy Audit</div>
+        <div class="footer-text">MGT 589 — Payment Technology · COMSATS University Islamabad · Department of Management Sciences · Spring 2026</div>
+      </div>
+      <div class="footer-authors">
+        <span class="author-tag">Business Data Analytics</span>
+        <span class="author-tag">Week 16 · Final Report</span>
+        <span class="author-tag">Group Project</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── NAV DOTS ─────────────────────────────────────────── -->
+<nav class="nav-dot" aria-label="Page section navigation">
+  <div class="nav-dot-item active" data-section="hero" title="Hero" role="link" tabindex="0" onclick="document.getElementById('hero').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="overview" title="Overview" role="link" tabindex="0" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="phase1" title="Phase 1" role="link" tabindex="0" onclick="document.getElementById('phase1').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="phase2" title="Phase 2" role="link" tabindex="0" onclick="document.getElementById('phase2').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="phase3" title="Phase 3" role="link" tabindex="0" onclick="document.getElementById('phase3').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="strategy" title="Strategy" role="link" tabindex="0" onclick="document.getElementById('strategy').scrollIntoView({behavior:'smooth'})"></div>
+  <div class="nav-dot-item" data-section="risks" title="Risks" role="link" tabindex="0" onclick="document.getElementById('risks').scrollIntoView({behavior:'smooth'})"></div>
+</nav>
+
+<script src="charts.js"></script>
+</body>
+</html>
